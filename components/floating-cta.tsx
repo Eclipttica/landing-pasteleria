@@ -1,51 +1,98 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
-import { enrollHref, isExternalEnroll } from "@/lib/site";
+import { hasFixedPrice, site } from "@/lib/site";
 
-export function FloatingCta() {
+export function FloatingCta({
+  href,
+  isExternal,
+  countdown,
+  spotsLeft,
+}: {
+  href: string;
+  isExternal: boolean;
+  countdown: { hours: string; minutes: string; seconds: string };
+  spotsLeft: number;
+}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const hero = document.getElementById("inicio");
+    const offer = document.getElementById("inscripcion");
     const footer = document.querySelector<HTMLElement>(".footer");
+
+    let heroVisible = true;
+    let offerVisible = false;
     let footerVisible = false;
 
     const update = () => {
-      setVisible(window.scrollY > 560 && !footerVisible);
+      const scrolledPastHero = hero ? !heroVisible : window.scrollY > 560;
+      setVisible(scrolledPastHero && !offerVisible && !footerVisible);
     };
 
-    const observer = footer
-      ? new IntersectionObserver(
-          ([entry]) => {
-            footerVisible = entry.isIntersecting;
-            update();
-          },
-          { rootMargin: "0px 0px -10% 0px" },
-        )
-      : null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) heroVisible = entry.isIntersecting;
+          if (entry.target === offer) offerVisible = entry.isIntersecting;
+          if (entry.target === footer) footerVisible = entry.isIntersecting;
+        }
+        update();
+      },
+      { threshold: 0.08 },
+    );
 
-    if (footer && observer) observer.observe(footer);
+    if (hero) observer.observe(hero);
+    if (offer) observer.observe(offer);
+    if (footer) observer.observe(footer);
     update();
-    window.addEventListener("scroll", update, { passive: true });
 
-    return () => {
-      window.removeEventListener("scroll", update);
-      observer?.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <a
-      href={enrollHref}
-      target={isExternalEnroll ? "_blank" : undefined}
-      rel={isExternalEnroll ? "noopener noreferrer" : undefined}
-      className={`floating-cta${visible ? " is-visible" : ""}`}
-      aria-label="Quiero mi cupo: escribir por WhatsApp"
+    <div
+      className={`sticky-cta${visible ? " is-visible" : ""}`}
+      role="region"
+      aria-label="Acceso rápido a la inscripción"
     >
-      <span className="floating-cta__pulse" aria-hidden="true" />
-      <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Últimos cupos hoy · Escríbenos</span>
-    </a>
+      <div className="shell sticky-cta__inner">
+        <div className="sticky-cta__info">
+          <strong className="sticky-cta__title">
+            {site.name} · +8 bonos gratis
+          </strong>
+          <div className="sticky-cta__meta">
+            <span className="sticky-cta__spots">
+              <span className="pulse-dot" aria-hidden="true" />
+              Solo {spotsLeft} cupos hoy
+            </span>
+            <span className="sticky-cta__timer">
+              <Timer size={13} aria-hidden="true" />
+              {countdown.hours}:{countdown.minutes}:{countdown.seconds}
+            </span>
+          </div>
+        </div>
+
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="button button--cta sticky-cta__btn floating-cta"
+          aria-label={
+            hasFixedPrice
+              ? `Inscribirme ahora por ${site.pricing.current} ${site.pricing.currencyLabel}`
+              : "Quiero mi cupo hoy"
+          }
+        >
+          <span>
+            {hasFixedPrice
+              ? `Inscribirme por ${site.pricing.current} ${site.pricing.currencyLabel}`
+              : "Quiero mi cupo hoy"}
+          </span>
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
   );
 }

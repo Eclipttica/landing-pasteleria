@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("landing de Dulce Inspiración", () => {
-  test("estructura, orden de secciones y recursos", async ({ page }, testInfo) => {
+  test("estructura, orden de secciones y recursos", async ({
+    page,
+  }, testInfo) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
 
@@ -13,25 +15,40 @@ test.describe("landing de Dulce Inspiración", () => {
     await expect(title).toContainText("Hornea tortas");
     await expect(title).toContainText("recuerdan");
     await expect(
-      page.getByRole("heading", {
-        name: /De la primera receta a su primera torta/,
-      }),
+      page.locator(".hero-visual .reel"),
     ).toBeVisible();
 
-    const hookBeforeReasons = await page.evaluate(() => {
-      const hook = document.querySelector(".hook");
-      const reasons = document.querySelector(".reasons");
-      const program = document.querySelector(".program");
-      if (!hook || !reasons || !program) return false;
-      const hookBefore = Boolean(
-        hook.compareDocumentPosition(reasons) & Node.DOCUMENT_POSITION_FOLLOWING,
-      );
-      const reasonsBefore = Boolean(
-        reasons.compareDocumentPosition(program) & Node.DOCUMENT_POSITION_FOLLOWING,
-      );
-      return hookBefore && reasonsBefore;
+    const sectionOrderValid = await page.evaluate(() => {
+      const selectors = [
+        ".hero",
+        ".audience",
+        ".bonuses",
+        ".method",
+        ".program",
+        ".brand-story",
+        ".access",
+        ".enroll",
+        ".guarantee",
+        ".faq",
+        ".final",
+      ];
+      const nodes = selectors.map((s) => document.querySelector(s));
+      if (nodes.some((n) => !n)) return false;
+      for (let i = 0; i < nodes.length - 1; i += 1) {
+        const current = nodes[i]!;
+        const next = nodes[i + 1]!;
+        if (
+          !(
+            current.compareDocumentPosition(next) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          )
+        ) {
+          return false;
+        }
+      }
+      return true;
     });
-    expect(hookBeforeReasons).toBe(true);
+    expect(sectionOrderValid).toBe(true);
 
     await expect(page.locator("header")).toHaveCount(0);
     await expect(page.locator("nav")).toHaveCount(0);
@@ -52,18 +69,25 @@ test.describe("landing de Dulce Inspiración", () => {
     }
 
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
     ).toBe(true);
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(300);
-    await page.screenshot({ path: `artifacts/${testInfo.project.name}-full.png`, fullPage: true });
-    await page.screenshot({ path: `artifacts/${testInfo.project.name}-hero.png` });
+    await page.screenshot({
+      path: `artifacts/${testInfo.project.name}-full.png`,
+      fullPage: true,
+    });
+    await page.screenshot({
+      path: `artifacts/${testInfo.project.name}-hero.png`,
+    });
 
     expect(errors).toEqual([]);
   });
 
-  test("imagen del curso dentro de Acceso, sin duplicarse en la oferta y con orden responsive", async ({
+  test("imagen del curso dentro de Acceso, sello de garantía y orden responsive", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -74,7 +98,10 @@ test.describe("landing de Dulce Inspiración", () => {
     await expect(page.locator(".access .access__course-caption")).toContainText(
       "Incluye taller + 8 bonos",
     );
-    await expect(page.locator(".enroll img")).toHaveCount(0);
+    await expect(page.locator(".guarantee .guarantee__seal-img")).toHaveCount(
+      1,
+    );
+    await expect(page.locator(".enroll .enroll__payments-img")).toHaveCount(1);
 
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
@@ -143,7 +170,9 @@ test.describe("landing de Dulce Inspiración", () => {
     await expect(trigger).toBeFocused();
   });
 
-  test("el modal de testimonio se abre grande y carga el video horizontal", async ({ page }) => {
+  test("el modal de testimonio se abre grande y carga el video horizontal", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     await page
@@ -183,27 +212,39 @@ test.describe("landing de Dulce Inspiración", () => {
       .toBeGreaterThanOrEqual(1);
   });
 
-  test("el CTA flotante aparece al desplazarse y apunta a WhatsApp", async ({ page }) => {
+  test("la barra sticky CTA aparece al salir del hero y apunta a WhatsApp", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const cta = page.locator(".floating-cta");
-    await expect(cta).not.toHaveClass(/is-visible/);
+    const stickyBar = page.locator(".sticky-cta");
+    await expect(stickyBar).not.toHaveClass(/is-visible/);
 
-    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
-    await expect(cta).toHaveClass(/is-visible/);
+    await page.locator(".bonuses").scrollIntoViewIfNeeded();
+    await expect(stickyBar).toHaveClass(/is-visible/);
+
+    const cta = page.locator(".floating-cta");
     await expect(cta).toHaveAttribute("href", /wa\.me/);
     await expect(cta).toHaveAttribute("target", "_blank");
   });
 
-  test("los acordeones de módulos y preguntas frecuentes funcionan", async ({ page }) => {
+  test("los acordeones de módulos (con Expandir todos) y preguntas frecuentes funcionan", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     const modules = page.locator("details.module");
     await expect(modules.nth(0)).toHaveJSProperty("open", true);
-    await modules.nth(1).locator("summary").click();
+    await expect(modules.nth(1)).toHaveJSProperty("open", false);
+
+    await page.getByRole("button", { name: "Expandir todos" }).click();
     await expect(modules.nth(1)).toHaveJSProperty("open", true);
-    await expect(modules.nth(0)).toHaveJSProperty("open", false);
+    await expect(modules.nth(4)).toHaveJSProperty("open", true);
+
+    await page.getByRole("button", { name: "Contraer todos" }).click();
+    await expect(modules.nth(0)).toHaveJSProperty("open", true);
+    await expect(modules.nth(1)).toHaveJSProperty("open", false);
 
     const faq = page
       .locator("details.faq__item")
@@ -217,24 +258,40 @@ test.describe("landing de Dulce Inspiración", () => {
     await expect(faq).toHaveJSProperty("open", false);
   });
 
-  test("los CTA de inscripción apuntan a WhatsApp y no hay formularios", async ({ page }) => {
+  test("CTAs superiores llevan a la oferta y los de cierre/oferta/sticky llevan a WhatsApp", async ({
+    page,
+  }) => {
     await page.goto("/");
 
-    const ctas = page.locator(
-      ".hero-actions .button--primary, .enroll__panel .button--primary, .final__content .button--light, .floating-cta",
+    const offerAnchors = page.locator(
+      ".hero-actions .button--cta, .mid-cta .button--cta, .bonuses__urgency .button--cta",
     );
-    const count = await ctas.count();
-    expect(count).toBe(4);
-    for (let index = 0; index < count; index += 1) {
-      await expect(ctas.nth(index)).toHaveAttribute("href", /wa\.me/);
-      await expect(ctas.nth(index)).toHaveAttribute("target", "_blank");
+    await expect(offerAnchors).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      await expect(offerAnchors.nth(index)).toHaveAttribute(
+        "href",
+        "#inscripcion",
+      );
     }
 
-    await expect(page.getByText("Inscripción asistida por WhatsApp")).toBeVisible();
+    const directCtas = page.locator(
+      ".enroll__panel .button--cta, .final__content .button--cta, .floating-cta",
+    );
+    await expect(directCtas).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      await expect(directCtas.nth(index)).toHaveAttribute("href", /wa\.me/);
+      await expect(directCtas.nth(index)).toHaveAttribute("target", "_blank");
+    }
+
+    await expect(
+      page.getByText("Inscripción asistida por WhatsApp"),
+    ).toBeVisible();
     await expect(page.locator("form")).toHaveCount(0);
   });
 
-  test("sin barreras automáticas de accesibilidad en página y modal", async ({ page }) => {
+  test("sin barreras automáticas de accesibilidad en página y modal", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
@@ -256,7 +313,9 @@ test.describe("landing de Dulce Inspiración", () => {
     expect(modalAudit.violations).toEqual([]);
   });
 
-  test("sin desbordamiento horizontal en anchos comunes", async ({ page }, testInfo) => {
+  test("sin desbordamiento horizontal en anchos comunes", async ({
+    page,
+  }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");

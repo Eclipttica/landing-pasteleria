@@ -24,6 +24,8 @@ export const reasons: {
   title: string;
   text: string;
   icon: IconName;
+  featured?: boolean;
+  badge?: string;
 }[] = [
   {
     title: "Aprendes la técnica",
@@ -44,6 +46,40 @@ export const reasons: {
     title: "También es un negocio",
     text: "Calculas costos, presentas tus postres y puedes empezar a vender por encargo desde tu cocina.",
     icon: "store",
+    featured: true,
+    badge: "EXTRA · EMPRENDE",
+  },
+];
+
+export const audienceFit = [
+  "Sientes frustración cuando sigues recetas sueltas y una torta sube, pero la siguiente queda seca o hundida.",
+  "Quieres aprender desde cero, con explicaciones claras y sin necesitar un horno ni batidora profesional.",
+  "Te gustaría hornear tortas y postres memorables para cumpleaños, reuniones familiares o celebraciones especiales.",
+  "Buscas entender medidas, temperaturas y cremas estables para dejar de improvisar en la cocina.",
+  "Quieres la opción real de calcular costos, presentar bien tus postres y empezar a vender por encargo desde casa.",
+];
+
+export const notFor = [
+  "No es un curso teórico lleno de tecnicismos ni requiere estudios previos de cocina.",
+  "No son videos sueltos sin orden: es una ruta progresiva paso a paso.",
+  "No te exige comprar equipo industrial: todo se hace con utensilios básicos de casa.",
+];
+
+export const methodSteps: { number: string; title: string; text: string }[] = [
+  {
+    number: "01",
+    title: "Bases, medidas y mise en place",
+    text: "Ordenas ingredientes, equivalencias y utensilios antes de encender el horno para eliminar los errores más comunes desde el primer intento.",
+  },
+  {
+    number: "02",
+    title: "Batidos, horneado y cremas estables",
+    text: "Dominas el punto exacto de cada batido, la temperatura correcta y rellenos parejos (ganache, chantilly, buttercream y frutas).",
+  },
+  {
+    number: "03",
+    title: "Decoración, celebraciones y venta",
+    text: "Cierras con acabados limpios, porciones, empaque y cálculo de costos para disfrutar en familia o empezar a recibir encargos.",
   },
 ];
 
@@ -229,7 +265,7 @@ export const faqs = [
 ];
 
 export const courseShowcase = {
-  image: "/images/curso-reposteria-dulce-inspiracion.webp",
+  image: "/images/course/curso-reposteria-dulce-inspiracion.webp",
   alt: "Presentación del curso online de repostería Dulce Inspiración con clases en video, guía de recetas paso a paso, módulos en celular y certificado de finalización",
   badge: "Incluye taller + 8 bonos",
   caption:
@@ -240,7 +276,7 @@ export const testimonials = [
   {
     id: "testimonio-primera-torta",
     src: "/videos/testimonio-horizontal.mp4",
-    poster: "/images/testimonio-poster-horizontal.webp",
+    poster: "/images/testimonials/testimonio-poster-horizontal.webp",
     duration: "0:31",
     title: "Su primera torta en casa",
     alt: "Alumna del taller junto a sus tortas de fresa y chocolate recién horneadas",

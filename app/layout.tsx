@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "De tus primeras recetas a crear tortas para cada celebración. Clases paso a paso, acceso de por vida y bonos incluidos.",
     images: [
       {
-        url: "/images/og-dulce-inspiracion.jpg",
+        url: "/images/brand/og-dulce-inspiracion.jpg",
         width: 1200,
         height: 630,
         alt: "Galleta de chocolate partida a la mitad con caramelo derretido",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Dulce Inspiración — Taller online de repostería",
     description:
       "Hornea sin miedo: aprende repostería paso a paso, a tu ritmo.",
-    images: ["/images/og-dulce-inspiracion.jpg"],
+    images: ["/images/brand/og-dulce-inspiracion.jpg"],
   },
   robots: { index: true, follow: true },
 };
