@@ -28,23 +28,23 @@ export const reasons: {
   badge?: string;
 }[] = [
   {
-    title: "Aprendes la técnica",
-    text: "No solo copias una receta: entiendes medidas, temperaturas y tiempos para que todo salga igual de rico.",
+    title: "Método sin improvisar",
+    text: "Dejas atrás las recetas sueltas de internet: entiendes medidas, temperaturas y tiempos exactos desde la primera clase.",
     icon: "chef",
   },
   {
-    title: "Resultados consistentes",
-    text: "Dejas de improvisar. Cada batido, crema y horneado sigue un paso claro que puedes repetir.",
+    title: "Resultados que se repiten",
+    text: "Cada bizcocho, relleno y cobertura sigue un paso claro para que no pierdas ingredientes ni tiempo en la cocina.",
     icon: "thermometer",
   },
   {
-    title: "Tortas para cada celebración",
-    text: "Cumpleaños, aniversarios o un gusto en casa: aprendes recetas que se adaptan a cualquier ocasión.",
+    title: "Sin local ni equipo caro",
+    text: "Empiezas en tu propia cocina, con tu horno de casa y utensilios básicos que ya tienes a la mano.",
     icon: "cake",
   },
   {
-    title: "También es un negocio",
-    text: "Calculas costos, presentas tus postres y puedes empezar a vender por encargo desde tu cocina.",
+    title: "Ingresos desde tu casa",
+    text: "Aprendes a calcular costos, poner precios rentables y ofrecer tortas por encargo para generar tus propios ingresos.",
     icon: "store",
     featured: true,
     badge: "EXTRA · EMPRENDE",
@@ -52,81 +52,81 @@ export const reasons: {
 ];
 
 export const audienceFit = [
-  "Sientes frustración cuando sigues recetas sueltas y una torta sube, pero la siguiente queda seca o hundida.",
-  "Quieres aprender desde cero, con explicaciones claras y sin necesitar un horno ni batidora profesional.",
-  "Te gustaría hornear tortas y postres memorables para cumpleaños, reuniones familiares o celebraciones especiales.",
-  "Buscas entender medidas, temperaturas y cremas estables para dejar de improvisar en la cocina.",
-  "Quieres la opción real de calcular costos, presentar bien tus postres y empezar a vender por encargo desde casa.",
+  "Estás sin trabajo o cansada de que el dinero no alcance a fin de mes y buscas una habilidad real para generar ingresos desde casa.",
+  "Dependes de un solo sueldo en casa y quieres aportar económicamente sin descuidar a tu familia ni cumplir horarios rígidos.",
+  "Te frustra probar tutoriales sueltos donde pierdes ingredientes porque una torta sube y la siguiente queda seca o hundida.",
+  "Sientes miedo de endeudarte alquilando un local o comprando maquinaria costosa antes de saber si podrás vender.",
+  "Quieres empezar desde cero con un método guiado que te enseñe a hornear, decorar, costear y recibir tus primeros encargos.",
 ];
 
 export const notFor = [
   "No es un curso teórico lleno de tecnicismos ni requiere estudios previos de cocina.",
-  "No son videos sueltos sin orden: es una ruta progresiva paso a paso.",
-  "No te exige comprar equipo industrial: todo se hace con utensilios básicos de casa.",
+  "No son videos sueltos sin orden: es una ruta progresiva paso a paso de cero a venta.",
+  "No te exige comprar horno industrial ni alquilar un local: todo se hace desde tu cocina.",
 ];
 
 export const methodSteps: { number: string; title: string; text: string }[] = [
   {
     number: "01",
-    title: "Bases, medidas y mise en place",
-    text: "Ordenas ingredientes, equivalencias y utensilios antes de encender el horno para eliminar los errores más comunes desde el primer intento.",
+    title: "Bases, medidas y cero desperdicio",
+    text: "Ordenas ingredientes, equivalencias y utensilios antes de encender el horno para eliminar los errores que arruinan las tortas desde el primer intento.",
   },
   {
     number: "02",
     title: "Batidos, horneado y cremas estables",
-    text: "Dominas el punto exacto de cada batido, la temperatura correcta y rellenos parejos (ganache, chantilly, buttercream y frutas).",
+    text: "Dominas el punto exacto de cada batido, la temperatura correcta y rellenos firmes (ganache, chantilly, buttercream y frutas) que resisten el traslado.",
   },
   {
     number: "03",
-    title: "Decoración, celebraciones y venta",
-    text: "Cierras con acabados limpios, porciones, empaque y cálculo de costos para disfrutar en familia o empezar a recibir encargos.",
+    title: "Decoración, costos y primeros encargos",
+    text: "Cierras con acabados limpios, empaque seguro y cálculo real de precios para empezar a recibir pedidos de cumpleaños y celebraciones.",
   },
 ];
 
 export const modules: { title: string; text: string; items: string[] }[] = [
   {
     title: "Bases y mise en place",
-    text: "Empiezas por lo esencial: ingredientes, herramientas y orden antes de encender el horno.",
+    text: "Empiezas por lo esencial: ingredientes, equivalencias y orden antes de encender el horno.",
     items: [
-      "Ingredientes y equivalencias",
-      "Utensilios que sí necesitas",
-      "Cómo organizar tu estación de trabajo",
+      "Ingredientes y equivalencias exactas",
+      "Utensilios básicos que sí necesitas",
+      "Cómo organizar tu estación en casa",
     ],
   },
   {
-    title: "Batidos y horneado",
-    text: "La diferencia entre una torta seca y una esponjosa está en el batido y el horno.",
+    title: "Batidos y horneado perfecto",
+    text: "La diferencia entre una torta seca y una esponjosa que enamora está en el batido y el horno.",
     items: [
       "Tipos de batido y punto exacto",
-      "Temperatura y tiempos de horneado",
-      "Cómo saber si la torta está lista",
+      "Temperatura y tiempos por molde",
+      "Cómo evitar que se hunda o reseque",
     ],
   },
   {
-    title: "Cremas y rellenos",
-    text: "El corazón de cada postre: cremas estables, con sabor y textura pareja.",
+    title: "Cremas y rellenos estables",
+    text: "El corazón de cada torta: cremas con sabor equilibrado y textura firme para vender sin sustos.",
     items: [
-      "Ganache de chocolate",
-      "Crema chantilly y buttercream",
+      "Ganache de chocolate brillante",
+      "Crema chantilly y buttercream firme",
       "Rellenos de fruta y cheesecake",
     ],
   },
   {
-    title: "Coberturas y decoración",
-    text: "Acabados limpios y presentaciones que se ven tan bien como saben.",
+    title: "Coberturas y decoración limpia",
+    text: "Acabados prolijos y presentaciones que justifican un buen precio desde el primer vistazo.",
     items: [
       "Alisado y manejo del frosting",
-      "Mangueado y detalles simples",
+      "Mangueado y detalles elegantes",
       "Decoración con fruta y chocolate",
     ],
   },
   {
     title: "Tortas por celebración y venta",
-    text: "Cierras con proyectos completos y las bases para vender tus postres por encargo.",
+    text: "Cierras con proyectos completos y la fórmula clara para cotizar y entregar tus pedidos.",
     items: [
       "Tortas de cumpleaños y aniversarios",
-      "Porciones, empaque y transporte",
-      "Costos, precios y encargos",
+      "Porciones, empaque y transporte seguro",
+      "Costos, precios y gestión de encargos",
     ],
   },
 ];
@@ -150,50 +150,47 @@ export const bonuses: {
   title: string;
   text: string;
   icon: IconName;
-  wide?: boolean;
   highlight?: boolean;
 }[] = [
   {
     title: "Recetario de cabecera",
-    text: "Un recetario digital con las preparaciones base del taller para consultar cuando quieras.",
+    text: "Un recetario digital con las preparaciones base del taller para consultar siempre que hornees.",
     icon: "book",
-    wide: true,
   },
   {
     title: "Tabla de medidas y conversiones",
-    text: "Gramos, tazas y cucharadas equivalentes para no fallar con las cantidades.",
+    text: "Gramos, tazas y cucharadas equivalentes para no desperdiciar ingredientes ni fallar cantidades.",
     icon: "calculator",
   },
   {
     title: "Guía de temperaturas",
-    text: "Horno, refrigeración y punto de las cremas en una sola tabla.",
+    text: "Horno, refrigeración y punto de las cremas resumidos en una sola tabla práctica.",
     icon: "thermometer",
   },
   {
     title: "Conservación y empaque",
-    text: "Cómo guardar cada postre para que llegue fresco y bien presentado.",
+    text: "Cómo guardar y empacar cada pedido para que llegue fresco, firme y bien presentado.",
     icon: "box",
   },
   {
     title: "Fotografía de postres",
-    text: "Luz, ángulos y composición para fotografiar tus tortas con el celular.",
+    text: "Luz, ángulos y encuadres con tu celular para que tus tortas provoquen encargos por WhatsApp.",
     icon: "camera",
   },
   {
     title: "Calculadora de costos",
-    text: "Suma ingredientes, tiempo y margen para poner precios con seguridad.",
+    text: "Suma ingredientes, empaque, tiempo y margen para cobrar lo justo sin regalar tu trabajo.",
     icon: "cake",
   },
   {
     title: "Proveedores confiables",
-    text: "Una lista de insumos y proveedores para comprar mejor.",
+    text: "Lista práctica de insumos y criterios de compra para bajar costos sin bajar calidad.",
     icon: "store",
   },
   {
     title: "Comunidad de alumnas",
-    text: "Un espacio privado para compartir tus horneados, resolver dudas y recibir retroalimentación.",
+    text: "Espacio privado para mostrar tus avances, resolver dudas rápidas y recibir retroalimentación.",
     icon: "users",
-    wide: true,
     highlight: true,
   },
 ];
@@ -201,23 +198,81 @@ export const bonuses: {
 export const access: { title: string; text: string; icon: IconName }[] = [
   {
     title: "Llega a tu correo",
-    text: "Después de confirmar la inscripción, recibes el acceso al taller por email.",
+    text: "Después de confirmar la inscripción, recibes el acceso al taller de inmediato por email.",
     icon: "mail",
   },
   {
     title: "A tu ritmo, 24/7",
-    text: "Mira las clases cuando quieras, las veces que necesites.",
+    text: "Mira las clases cuando quieras, pausa y repite cada técnica las veces que necesites.",
     icon: "play",
   },
   {
     title: "Acceso de por vida",
-    text: "El contenido queda disponible sin fecha de caducidad.",
+    text: "El contenido y los 8 bonos quedan disponibles para siempre, sin mensualidades.",
     icon: "heart",
   },
   {
     title: "En tus dispositivos",
-    text: "Celular, tablet, computador y Smart TV.",
+    text: "Celular, tablet, computador y Smart TV para llevar las clases directo a tu cocina.",
     icon: "monitor",
+  },
+];
+
+export const writtenTestimonials: {
+  name: string;
+  location: string;
+  tag: string;
+  before: string;
+  process: string;
+  after: string;
+}[] = [
+  {
+    name: "Carolina M.",
+    location: "Bogotá",
+    tag: "Recuperó su inversión en 2 semanas",
+    before:
+      "Llevaba meses sin trabajo fijo y cada vez que intentaba hornear con videos gratis la torta se hundía y perdía el dinero de los ingredientes.",
+    process:
+      "Con el módulo de batidos y la tabla de medidas entendí por fin mi horno de casa y dejé de adivinar.",
+    after:
+      "Subí fotos de mi primera torta de chocolate al estado de WhatsApp, me pidieron 4 encargos esa misma semana y recuperé la inscripción.",
+  },
+  {
+    name: "Andrea R.",
+    location: "Medellín",
+    tag: "Pedidos cada fin de semana",
+    before:
+      "Dependíamos de un solo sueldo y me daba terror endeudarme con un local o batidoras caras para emprender.",
+    process:
+      "Seguí el paso a paso de cremas estables y usé la calculadora de costos del bono para no regalar mi trabajo.",
+    after:
+      "Hoy horneo cupcakes y tortas de cumpleaños desde mi cocina los viernes y sábados, aportando a casa sin descuidar a mis hijos.",
+  },
+  {
+    name: "Valeria G.",
+    location: "Lima",
+    tag: "De cero a tortas por encargo",
+    before:
+      "Nunca había horneado ni un bizcocho y pensaba que la repostería bonita era solo para chefs profesionales.",
+    process:
+      "Las clases cortas y la comunidad me quitaron el miedo; repetía cada técnica mientras batía en la mesa.",
+    after:
+      "Hice la torta de cumpleaños de mi sobrina, les encantó a todos y de esa fiesta salieron mis primeros 3 clientes fijos.",
+  },
+];
+
+export const whatsappProofs = [
+  {
+    image:
+      "/images/testimonials/whatsapp/WhatsApp Image 2026-10-23 at 12.41.53 PM.jpeg",
+    alt: "Captura de mensaje de alumna compartiendo resultados de sus tortas en el taller",
+    caption: "Avances reales compartidos por alumnas en la comunidad",
+  },
+  {
+    image:
+      "/images/testimonials/whatsapp/WhatsApp Image 2026-10-23 at 12.41.54 PM.jpeg",
+    alt: "Captura de WhatsApp de alumna celebrando sus primeros encargos de repostería",
+    caption: "Primeras tortas listas para entregar desde casa",
   },
 ];
 
@@ -225,42 +280,47 @@ export const faqs = [
   {
     question: "¿Cómo accederé al taller?",
     answer:
-      "Después de confirmar la inscripción, recibirás el acceso al correo electrónico que registres. Desde ahí puedes entrar al contenido las 24 horas del día.",
+      "Después de confirmar la inscripción, recibirás el acceso inmediato al correo electrónico que registres. Desde ahí puedes entrar al contenido las 24 horas del día.",
   },
   {
-    question: "¿Tengo garantía?",
+    question: "¿Tengo garantía si no es para mí?",
     answer:
-      "Sí. Tienes 7 días desde la compra para probar el taller. Si consideras que no cumple o no supera tus expectativas, puedes solicitar la devolución del dinero dentro de ese período.",
+      "Sí. Tienes 7 días completos desde la compra para probar el taller. Si consideras que no cumple o no supera tus expectativas, solicitas la devolución y recuperas el 100% de tu dinero.",
   },
   {
     question: "¿Puedo participar si nunca he horneado?",
     answer:
-      "Sí. El taller empieza desde los fundamentos básicos: ingredientes, herramientas, batidos y horneado. No necesitas experiencia previa para comenzar.",
+      "Sí. El taller empieza desde cero absoluto: ingredientes, medidas, herramientas, batidos y horneado. No necesitas experiencia previa para lograr resultados prolijos.",
   },
   {
-    question: "¿Qué necesito para las clases?",
+    question: "¿Necesito horno industrial o batidora costosa?",
     answer:
-      "Un horno, utensilios básicos de cocina e ingredientes que consigues en cualquier supermercado. En la primera clase encontrarás la lista completa.",
+      "No. Todas las clases están pensadas para hacerse con un horno casero, utensilios básicos de cocina e ingredientes que consigues en cualquier supermercado.",
   },
   {
-    question: "¿Cuánto tiempo tendré acceso?",
+    question: "¿Cuánto tiempo tendré acceso al contenido?",
     answer:
-      "El acceso es de por vida. Puedes ver el contenido las 24 horas del día, los 7 días de la semana, a tu ritmo.",
+      "El acceso es de por vida y sin mensualidades. Puedes ver las clases las 24 horas del día, los 7 días de la semana, a tu ritmo.",
   },
   {
-    question: "¿Puedo verlo desde el celular?",
+    question: "¿Puedo verlo desde mi celular en la cocina?",
     answer:
-      "Sí. El taller se puede ver desde celular, tablet, computador, Smart TV y otros dispositivos compatibles.",
+      "Sí. Funciona perfecto en celular, tablet, computador y Smart TV para que pongas la clase al lado de tu mesa mientras horneas.",
   },
   {
-    question: "¿Cuál es el precio en mi moneda?",
+    question: "¿También enseñan cómo calcular precios para vender?",
     answer:
-      "Te compartimos el precio y el enlace de pago por WhatsApp, en la moneda correspondiente a tu país.",
+      "Sí. El módulo 5 y el bono de Calculadora de Costos te muestran cómo sumar ingredientes, empaque, tiempo y margen para cobrar con seguridad.",
   },
   {
-    question: "¿Cómo se resuelven mis dudas?",
+    question: "¿Cuál es el precio en mi moneda local?",
     answer:
-      "Con el acceso a la comunidad de alumnas, donde puedes compartir avances, hacer preguntas y recibir retroalimentación del equipo del taller.",
+      "Te compartimos el precio promocional de hoy y el enlace de pago en la moneda de tu país, con los 8 bonos incluidos sin costo extra.",
+  },
+  {
+    question: "¿Cómo resuelvo mis dudas si algo no me sale?",
+    answer:
+      "Tendrás acceso a la comunidad privada de alumnas, donde compartes fotos de tus preparaciones, preguntas lo que necesites y recibes orientación del equipo.",
   },
 ];
 
